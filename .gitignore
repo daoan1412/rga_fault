@@ -1,0 +1,25 @@
+# Build output
+/build/
+
+# CMake generated files (if built in-source)
+/CMakeCache.txt
+/CMakeFiles/
+/Makefile
+/cmake_install.cmake
+/compile_commands.json
+/CTestTestfile.cmake
+/install_manifest.txt
+
+# Binary/object artifacts
+/rga_fault
+*.o
+*.a
+*.so
+*.so.*
+*.out
+
+# IDE/editor temp files
+.vscode/
+.idea/
+*.swp
+*.swo
