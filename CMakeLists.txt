@@ -4,30 +4,34 @@ project(rga_fault CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(AIBOX_RGA_ROOT "/home/orangepi/Projects/ai-box-rk3588/libs/rockchips/rga" CACHE PATH "Path to ai-box rga folder")
+set(AIBOX_RGA_ROOT "/usr" CACHE PATH "Path to system RGA root")
 
 find_path(RGA_INCLUDE_DIR
   NAMES RgaApi.h
-  PATHS
+  HINTS
     ${AIBOX_RGA_ROOT}/include
+    ${AIBOX_RGA_ROOT}/include/rga
+  PATHS
     /usr/include
+    /usr/include/rga
     /usr/local/include
+    /usr/local/include/rga
   REQUIRED
 )
 
-set(RGA_LIBRARY_BUNDLED "${AIBOX_RGA_ROOT}/libs/aarch64/librga.so")
-if(EXISTS "${RGA_LIBRARY_BUNDLED}")
-  set(RGA_LIBRARY "${RGA_LIBRARY_BUNDLED}" CACHE FILEPATH "librga path" FORCE)
-else()
-  find_library(RGA_LIBRARY
-    NAMES rga librga
-    PATHS
-      /usr/lib
-      /usr/local/lib
-      /usr/lib/aarch64-linux-gnu
-    REQUIRED
-  )
-endif()
+find_library(RGA_LIBRARY
+  NAMES rga librga
+  HINTS
+    ${AIBOX_RGA_ROOT}/lib
+    ${AIBOX_RGA_ROOT}/lib64
+    ${AIBOX_RGA_ROOT}/lib/aarch64-linux-gnu
+  PATHS
+    /usr/lib
+    /usr/local/lib
+    /usr/lib/aarch64-linux-gnu
+    /usr/local/lib/aarch64-linux-gnu
+  REQUIRED
+)
 
 add_executable(rga_fault
   main.cpp
